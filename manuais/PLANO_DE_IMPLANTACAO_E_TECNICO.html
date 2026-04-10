@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano Técnico de Implantação</title>
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-light: #d1fae5;
+            --text-main: #1f2937;
+            --border: #e5e7eb;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f4f6f8;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #047857;
+            text-align: center;
+            border-bottom: 3px solid var(--primary-light);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        h2 {
+            color: var(--primary);
+            margin-top: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background-color: #f9fafb;
+            color: #374151;
+            font-weight: bold;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .alert {
+            background-color: #fffbeb;
+            color: #b45309;
+            padding: 1rem;
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-weight: 500;
+        }
+        code {
+            background-color: #f3f4f6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 PLANO TÉCNICO DE IMPLANTAÇÃO E SENHAS - SYS-FARM</h1>
+        <p>Este documento destina-se aos <strong>Técnicos de TI e Coordenadores da Saúde</strong> responsáveis por instalar e fazer a adoção (Onboarding) do sistema base na rede municipal.</p>
+
+        <h2>1. Requisitos Técnicos do Servidor</h2>
+        <ul>
+            <li><strong>Linguagem e Banco:</strong> O ecossistema está pautado em Node.js v24.12 com <strong>MySQL 8.0 ou superior</strong> configurado como serviço nativo.</li>
+            <li><strong>Diretórios Base:</strong> No servidor físico da Saúde, o código fonte operacional se encontra em `SYS-FARM`.</li>
+            <li><strong>Rede Local e Acesso Externo:</strong> A TI da prefeitura deve liberar o Firewall que hospeda a aplicação interna especificamente na porta <code>tcp/3000</code>. Todos os outros computadores acessarão pelo IP fixo desse servidor.</li>
+        </ul>
+
+        <h2>2. Fluxo de Vida e Executáveis</h2>
+        <p>A operacionalização do SYS-FARM foi simplificada em uma tríade de atalhos enumerados para facilitar o trabalho da TI municipal:</p>
+        <ul>
+            <li><code>1-ASSISTENTE_IMPLANTACAO.bat</code>: <strong>Uso Único.</strong> Motor de inteligência que configura o banco, testa conectividade, gera identidade segura e popula o sistema com dados base.</li>
+            <li><code>2-INICIAR_PRODUCAO.bat</code>: <strong>Uso Diário.</strong> O atalho principal que o servidor deve clicar para "ligar" o sistema e deixá-lo disponível na rede para os postos de saúde.</li>
+            <li><code>3-ATUALIZAR_SISTEMA.bat</code>: <strong>Manutenção.</strong> Utilizado apenas quando a engenharia envia novos módulos ou correções de interface que exigem recompilação total.</li>
+        </ul>
+
+        <div class="alert" style="background-color: #ecfdf5; border-left-color: #10b981; color: #065f46;">
+             <strong>Novo Recurso: Assistente Automatizado</strong><br>
+             O técnico não precisa mais criar tabelas manualmente. O <code>1-ASSISTENTE_IMPLANTACAO.bat</code> detecta se o serviço MySQL 8.0+ está ligado, pergunta o Nome do Município e realiza o "Seed" (injeção) automática dos dados.
+        </div>
+
+        <h2>3. Senhas Padrões e Perfis de Acesso</h2>
+        <p>Após rodar o assistente, o sistema já estará populado com os seguintes acessos para fins de treinamento e início imediato. <br>
+           <em>Dica: Ao digitar o CPF no login, utilize apenas os números (sem pontos ou traço).</em></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Perfil (Role)</th>
+                    <th>Competência Interna</th>
+                    <th>CPF (Acesso)</th>
+                    <th>Senha Padrão</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>ADMIN</strong></td>
+                    <td>Equipe Técnica e TI (Gestão Total)</td>
+                    <td><code>00000000000</code></td>
+                    <td><code>123456</code></td>
+                </tr>
+                <tr>
+                    <td><strong>FARMACÊUTICO</strong></td>
+                    <td>Diretor do CAF e Almoxarifia</td>
+                    <td><code>11111111111</code></td>
+                    <td><code>123456</code></td>
+                </tr>
+                <tr>
+                    <td><strong>ENFERMEIRO</strong></td>
+                    <td>Módulo Triagem e Beira Leito</td>
+                    <td><code>22222222222</code></td>
+                    <td><code>123456</code></td>
+                </tr>
+                <tr>
+                    <td><strong>MÉDICO</strong></td>
+                    <td>Prescrição e Histórico de Prontuário</td>
+                    <td><code>33333333333</code></td>
+                    <td><code>123456</code></td>
+                </tr>
+                <tr>
+                    <td><strong>RECEPÇÃO</strong></td>
+                    <td>Admissão e Cadastro de Pacientes</td>
+                    <td><code>44444444444</code></td>
+                    <td><code>123456</code></td>
+                </tr>
+                <tr>
+                    <td><strong>MOTORISTA</strong></td>
+                    <td>Logística de Entrega entre Postos</td>
+                    <td><code>55555555555</code></td>
+                    <td><code>123456</code></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>4. Roteiro Detalhado de Implantação (Passo a Passo)</h2>
+        <div style="background-color: #f8fafc; border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px;">
+            <p><strong>Passo 1: Preparação do Ambiente</strong><br>
+            Certifique-se que o servidor possui o <strong>Node.js (v24+)</strong> instalado e que o serviço do <strong>MySQL 8.0 ou superior</strong> está devidamente INICIADO e escutando na rede local.</p>
+
+            <p><strong>Passo 2: O Assistente Interativo</strong><br>
+            Dê dois cliques em <code>1-ASSISTENTE_IMPLANTACAO.bat</code>. O terminal abrirá e você deverá seguir estas interações:</p>
+            <ul style="list-style: none; padding-left: 1rem;">
+                <li>🔹 <strong>Nome do Município:</strong> Digite o nome da cidade ou hospital (Ex: "Prefeitura de Anajatuba").</li>
+                <li>🔹 <strong>Endereço/Porta:</strong> Se estiver instalando no mesmo PC do MySQL, apenas aperte [ENTER] para aceitar 127.0.0.1 e porta 3306.</li>
+                <li>🔹 <strong>Teste de Redes:</strong> O sistema fará um "Ping". Se falhar, verifique se o MySQL 8.0+ está realmente ativo.</li>
+                <li>🔹 <strong>Senha do Root:</strong> Digite a senha administrativa do seu servidor MySQL (root).</li>
+                <li>🔹 <strong>Confirmação:</strong> O sistema criará o banco <code>sysfarm</code> sozinho e injetará as tabelas.</li>
+            </ul>
+
+            <p><strong>Passo 3: Finalização e Carga</strong><br>
+            O assistente rodará o "Seed" (Carga de massa) criando automaticamente a <strong>Clínica CAF</strong> e os <strong>6 Usuários Padrão</strong> de teste. Ao final, ele fará o "Build" (compilação) das telas.</p>
+
+            <p><strong>Passo 4: Entrada em Produção</strong><br>
+            Com tudo pronto, utilize o <code>2-INICIAR_PRODUCAO.bat</code> para abrir o sistema. Acesse via navegador: <code>http://localhost:3000</code>.</p>
+        </div>
+
+        <div class="alert" style="margin-top: 2rem;">
+            <strong>Segurança Crítica:</strong> O arquivo <code>.env</code> gerado pelo assistente contém chaves criptográficas únicas para este município. Nunca compartilhe este arquivo ou a <code>JWT_SECRET</code> nele contida.
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Usuário Ilustrado Completo - SYS-FARM</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --bg-page: #f4f6f8;
+            --bg-placeholder: #f3f4f6;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .cover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .cover h1 {
+            font-size: 3rem;
+            margin: 0 0 1rem 0;
+            border: none;
+            color: white;
+        }
+        .cover p {
+            font-size: 1.2rem;
+            opacity: 1;
+            color: white;
+            font-weight: 500;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto 4rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .section-group {
+            background-color: var(--primary-light);
+            color: #1e3a8a;
+            padding: 1rem 2rem;
+            margin: 4rem -3rem 2rem -3rem;
+            font-size: 1.8rem;
+            font-weight: 800;
+            border-left: 8px solid var(--primary);
+        }
+        h2 {
+            color: var(--primary);
+            margin-top: 3.5rem;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        h3 {
+            color: #374151;
+            margin-top: 2rem;
+            font-size: 1.3rem;
+        }
+        p {
+            font-size: 1.05rem;
+            color: #4b5563;
+        }
+        .image-wrapper {
+            margin: 2rem 0;
+            background: var(--bg-page);
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        .image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: block;
+            margin: 0 auto;
+        }
+        .image-caption {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .placeholder-text {
+            color: #4b5563;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 2.5rem 1rem;
+            display: block;
+        }
+        .file-name {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #b91c1c;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        .instruction-box {
+            background-color: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+        }
+        .instruction-box strong {
+            color: #b45309;
+        }
+        /* Para esconder o texto de placeholder quando a imagem carregar com sucesso */
+        img[src] {
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover">
+        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 1rem;">
+            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path>
+            <path d="m8.5 8.5 7 7"></path>
+        </svg>
+        <h1>SYS-FARM</h1>
+        <p>Manual Oficial Ilustrado do Usuário<br>O guia completo com todas as telas detalhadas do sistema.</p>
+    </div>
+
+    <div class="container">
+
+
+        <!-- TELA ZERO: LOGIN -->
+        <h2>🔑 0. Tela de Acesso (Login)</h2>
+        <p>A entrada segura para o ambiente do SYS-FARM. Requer CPF numérico e Senha.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto do Log-in com o nome exato abaixo ]<br><span class="file-name">tela-login.png</span></span>
+            <img src="imagens/tela-login.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">O sistema bloqueia acessos não autorizados e rastreia o IP/Ação do usuário pelo token gerado aqui.</div>
+        </div>
+
+
+        <!-- GRUPO GERAL -->
+        <div class="section-group">Módulo Geral</div>
+
+        <h2>📊 1. Início (Dashboard)</h2>
+        <p>O coração do sistema após o login. Apresenta o Menu Lateral esquerdo completo e os os atalhos gráficos unificados.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto do Início com o nome exato abaixo ]<br><span class="file-name">tela-dashboard.png</span></span>
+            <img src="imagens/tela-dashboard.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Destaque aos alertas de produtos fora da validade e consumo das unidades.</div>
+        </div>
+
+        <h2>🚚 2. Minha Carga (Para Motoristas/Rotas)</h2>
+        <p>Módulo exclusivo da frota. Apresenta as ordens de transporte e os atalhos para confirmar entregas com segurança entre as Unidades Básicas e a Farmácia Central.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da Minha Carga com o nome exato abaixo ]<br><span class="file-name">tela-minha-carga.png</span></span>
+            <img src="imagens/tela-minha-carga.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Exibe origens, destinos, volumes e as ações rápidas do motorista.</div>
+        </div>
+
+
+        <!-- GRUPO OPERACIONAL -->
+        <div class="section-group">Módulo Operacional</div>
+
+        <h2>📦 3. Suprimentos (CAF)</h2>
+        <p>Entrada Oficial através de Compras e Fornecedores. É na aba de Suprimentos onde a nota fiscal vira estoque vivo no sistema.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da entrada CAF com o nome exato abaixo ]<br><span class="file-name">tela-suprimentos.png</span></span>
+            <img src="imagens/tela-suprimentos.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Importação crítica de dados de Lotes e Validades de ampolas e caixas.</div>
+        </div>
+
+        <h2>🚚 4. Nova Distribuição / Transferência</h2>
+        <p>Ação que move itens de um Armazém para o Outro (Ex: CAF manda 500 seringas para o Hospital). Realoca o estoque simultaneamente mantendo a validade exata do lote transferido intacta.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da Distribuição com o nome exato abaixo ]<br><span class="file-name">tela-distribuicao.png</span></span>
+            <img src="imagens/tela-distribuicao.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Menu limpo e prático para o Almoxarife focar na contagem.</div>
+        </div>
+
+        <h2>💊 5. Dispensação Central / Ambulatorial</h2>
+        <p>Entrega direta do medicamento físico à prescrição pendente ou retida de cidadãos normais.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da Recepção de Dispensação com o nome exato abaixo ]<br><span class="file-name">tela-dispensacao.png</span></span>
+            <img src="imagens/tela-dispensacao.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Busca em tempo real o CPF do paciente ou leitura de Prescrição Interna das enfermarias.</div>
+        </div>
+
+        <h2>📋 6. Inventário</h2>
+        <p>Tela de checagem. Usada periodicamente para bater a quantidade do Software x Prateleira. Permite ajustes pontuais manuais usando Justificativas auditadas.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto do Inventário com o nome exato abaixo ]<br><span class="file-name">tela-inventario.png</span></span>
+            <img src="imagens/tela-inventario.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Estoque geral dividido por Almoxarifados com o valor em patrimônio das drogas.</div>
+        </div>
+
+        <h2>🕒 7. Histórico (Movimentações)</h2>
+        <p>O extrato da balança municipal. Detalha toda movimentação registrada: hora, operador, lote mexido e justificativas em cards.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto do Histórico com o nome exato abaixo ]<br><span class="file-name">tela-historico.png</span></span>
+            <img src="imagens/tela-historico.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Nenhuma manipulação pode ser exluída do Histórico (Lei Federal).</div>
+        </div>
+
+
+        <!-- GRUPO CLÍNICO -->
+        <div class="section-group">Módulo Clínico (Assistência)</div>
+
+        <h2>🩺 8. Prontuário (Geral)</h2>
+        <p>Espaço para buscar ou cadastrar pacientes. Ao entrar, você tem acesso às abas de Evolução Médica, Consultas, Prescrições criadas e status de alta.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto de um Prontuário Aberto (Aba Dados/Sinais) com o nome exato abaixo ]<br><span class="file-name">tela-prontuario.png</span></span>
+            <img src="imagens/tela-prontuario.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Tela consolidadora do Paciente, agrupando todo seu histórico clínico do município.</div>
+        </div>
+
+        <h3 style="color: var(--primary); margin-top: 3rem;">💊 8.1. Prescrição e Dispensação Direta</h3>
+        <p>A aba mais crítica da enfermagem e farmácia hospitalar. O médico emite a prescrição nesta tela informando medicamento e dosagem. Imediatamente a ordem aparece ativa para a equipe da farmácia satélite e enfermeiros.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da aba de Prescrições (com botão Dispensar) com o nome exato abaixo ]<br><span class="file-name">tela-prontuario-prescricao.png</span></span>
+            <img src="imagens/tela-prontuario-prescricao.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Ao clicar em "Dispensar", a inteligência do sistema descontará o medicamento automaticamente priorizando estoques que vencem primeiro (FEFO).</div>
+        </div>
+
+        <h2>🩺 9. Triagem / Entrada</h2>
+        <p>Criado para Hospitais. Menu veloz para registrar os primeiros sinais vitais do fluxo (BPA) e categorizar risco antes de ser chamado pelo Dr.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da Triagem com o nome exato abaixo ]<br><span class="file-name">tela-triagem.png</span></span>
+            <img src="imagens/tela-triagem.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Sinais captados aqui já irão popularizar o arquivo Médico automaticamente.</div>
+        </div>
+
+        <h2>📝 10. Fazer Solicitação Interna</h2>
+        <p>Gabinete digital onde equipes dos andares (ex. Ala Pediátrica) registram pedidos para a coordenação liberar caixas fechadas para eles sem sair do setor.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto da Solicitação com o nome exato abaixo ]<br><span class="file-name">tela-solicitacao.png</span></span>
+            <img src="imagens/tela-solicitacao.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Rastreia o número do pedido e o local de entrega.</div>
+        </div>
+
+
+        <!-- GRUPO GESTÃO -->
+        <div class="section-group">Módulo de Gestão & Inteligência</div>
+
+        <h2>📉 11. Relatórios CMM / Consolidados</h2>
+        <p>Exporta as análises em planilhas para a Coordenação. Informa rupturas e provisões.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto dos Relatórios com o nome exato abaixo ]<br><span class="file-name">tela-relatorios.png</span></span>
+            <img src="imagens/tela-relatorios.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Painel oficial para tomada de decisão técnica.</div>
+        </div>
+
+        <h2>🔍 12. Rastreabilidade</h2>
+        <p>Mecanismo investigativo. Digita-se o número de LOTE e o sistema rastreia perfeitamente em quais pacientes da cidade aquela caixa de amostra foi aplicada. (Uso para Recall e processos).</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto de Rastreabilidade com o nome exato abaixo ]<br><span class="file-name">tela-rastreabilidade.png</span></span>
+            <img src="imagens/tela-rastreabilidade.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Apresenta rota cronológica do Lote da Compra até a Veia do paciente.</div>
+        </div>
+
+        <h2>📁 13. Cadastros Base</h2>
+        <p>Inclusão mestre de Unidades (Hospitais, UBS, CAF, UPA) e Inclusão Mestre de Medicamentos para eles poderem transitar na base de estoque.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto de Cadastros Base com o nome exato abaixo ]<br><span class="file-name">tela-cadastros.png</span></span>
+            <img src="imagens/tela-cadastros.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Área restrita de gestores para configurar Unidades de Medida e Classes de Controlados.</div>
+        </div>
+
+        <h2>🧑‍⚕️ 14. Gerir Contas</h2>
+        <p>Exclusivo do ADMIN de T.I. Libera a subconta com os diretos devidos (Farmacêutico não edita CID, Médico não edita estoque) e aloca o servidor à sua UBS física correta.</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto de Gerir Contas com o nome exato abaixo ]<br><span class="file-name">tela-gerir-contas.png</span></span>
+            <img src="imagens/tela-gerir-contas.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Tabela visual de todos os profissionais de saúde engajados ao banco municipal.</div>
+        </div>
+
+        <h2>⚙️ 15. Configurações</h2>
+        <p>Ajustes globais do sistema, alteração de logotipo municipal, cores e ativação de API. (Em implantação)</p>
+        <div class="image-wrapper">
+            <span class="placeholder-text" style="display: none;">[ Salve a foto das Configurações com o nome exato abaixo ]<br><span class="file-name">tela-configuracoes.png</span></span>
+            <img src="imagens/tela-configuracoes.png" onerror="this.style.display='none'; this.previousElementSibling.style.display='block';">
+            <div class="image-caption">Mestres apenas.</div>
+        </div>
+
+        <hr style="margin: 4rem 0 2rem 0; border: none; border-top: 1px solid var(--border);">
+        <div style="text-align: center; color: var(--text-muted); font-size: 0.95rem; line-height: 1.8;">
+            <p style="margin-bottom: 0.5rem; color: #4b5563;"><strong>SYS-FARM — O Sistema da Saúde Inteligente</strong></p>
+            Desenvolvido por:<br>
+            <strong>Jefferson Dantas</strong> — Analista de Sistemas<br>
+            <a href="https://www.linkedin.com/in/jeffersondantas/" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; margin-top: 0.5rem;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                LinkedIn: /in/jeffersondantas
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

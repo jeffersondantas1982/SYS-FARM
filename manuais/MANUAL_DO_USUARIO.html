@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Usuário - SYS-FARM</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --danger: #ef4444;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f9fafb;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            border-bottom: 3px solid var(--primary-light);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            font-size: 2.2rem;
+        }
+        h2 {
+            color: var(--primary);
+            margin-top: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            color: #374151;
+            margin-top: 1.5rem;
+        }
+        .highlight {
+            background-color: var(--primary-light);
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            margin: 1.5rem 0;
+        }
+        ul {
+            padding-left: 1.5rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        .icon {
+            font-size: 1.2rem;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Manual do Usuário - SYS-FARM</h1>
+        <p>Bem-vindo ao <strong>SYS-FARM</strong>, o Sistema de Gestão Logística e Clínica de Saúde Municipal. Este manual detalha todas as funcionalidades do sistema para auxiliar usuários no dia a dia.</p>
+        
+        <h2>1. Acesso ao Sistema e Menus</h2>
+        
+        <h3>1.1. Login</h3>
+        <p>Para acessar o sistema, você precisará informar o seu <strong>CPF</strong> e <strong>Senha</strong>. O acesso é restrito e todas as ações ficam vinculadas à sua conta de usuário (nível de acesso), garantindo a transparência através de trilhas de auditoria imutáveis.</p>
+
+        <h3>1.2. Organização do Menu (Sidebar)</h3>
+        <p>O menu lateral é inteligente e se adapta automaticamente à sua função (Role). Ele é dividido em 4 Categorias Principais:</p>
+        
+        <ul>
+            <li><strong><span class="icon">📋</span>GERAL</strong>
+                <ul>
+                    <li><strong>Início (Dashboard):</strong> Tela principal com atalhos rápidos e alertas.</li>
+                    <li><strong>Minha Carga (Motoristas):</strong> Permite aos motoristas visualizarem e confirmarem recebimentos de transporte de suprimentos da rede.</li>
+                </ul>
+            </li>
+            <br>
+            <li><strong><span class="icon">⚙️</span>OPERACIONAL (Focado na Farmácia e Almoxarifado)</strong>
+                <ul>
+                    <li><strong>Suprimentos (CAF):</strong> Registro de entradas e compras no Almoxarifado Central (CAF). Permite anexar notas e registrar validades/lotes.</li>
+                    <li><strong>Nova Distribuição / Transferência:</strong> Função para que o CAF envie insumos para as UBS e Unidades Hospitalares.</li>
+                    <li><strong>Dispensação:</strong> Destinado à entrega final do medicamento ao cidadão. Trabalha com a dedução inteligente FEFO (O que vence antes sai primeiro do estoque local).</li>
+                    <li><strong>Inventário:</strong> Espaço para a equipe contábil ajustar eventuais discrepâncias do estoque físico através de justificativas auditáveis.</li>
+                    <li><strong>Histórico:</strong> Consulta de todas as saídas, perdas e transferências.</li>
+                </ul>
+            </li>
+            <br>
+            <li><strong><span class="icon">🩺</span>CLÍNICO / ASSISTÊNCIA (Enfermeiros, Médicos, Triagem)</strong>
+                <ul>
+                    <li><strong>Prontuário:</strong> É o coração assistencial do paciente. Aqui concentram-se:
+                        <ul>
+                            <li><em>Atendimento/Triagem:</em> Abertura da ficha diária do cidadão.</li>
+                            <li><em>Sinais Vitais:</em> Para a equipe de enfermagem inserir P.A, glicemia, peso, saturação.</li>
+                            <li><em>Evolução Clínica:</em> Tela de anamnese e registros textuais da progressão do paciente.</li>
+                            <li><em>Prescrições:</em> Ambiente exclusivo para médicos gerarem ordens diretas, que vão aparecer na tela de Dispensação da farmácia interna.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Fazer Solicitação:</strong> Solicitações internas (ex: Enfermagem pede material técnico no almoxarifado interno do hospital).</li>
+                </ul>
+            </li>
+            <br>
+            <li><strong><span class="icon">📊</span>INTELIGÊNCIA & GESTÃO (Coordenação e Setores Oficiais)</strong>
+                <ul>
+                    <li><strong>Relatórios / CMM:</strong> Extração oficial do Consumo Médio Mensal e planilhas exigidas por contabilidade/TCE.</li>
+                    <li><strong>Rastreabilidade:</strong> Ferramenta crítica para descobrir para onde foi um Lote Específico defeituoso (Ex: Caso a ANVISA determine suspensão da Penicilina Lote 10).</li>
+                    <li><strong>Gerir Contas & Cadastros:</strong> Ambiente para Secretários e Coordenadores de TI habilitarem os perfis médicos no sistema.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>2. Instruções de Fluxos Críticos</h2>
+
+        <div class="highlight">
+            <h3>💊 Fluxo: Prescrição e Dispensação Interna</h3>
+            <ol>
+                <li><strong>Recepção/Triagem:</strong> Cria ou busca o Paciente e abre um <em>Atendimento</em> na aba de Prontuário.</li>
+                <li><strong>Médico:</strong> Entra no Prontuário do cidadão, avalia a triagem e gera uma <em>Prescrição Médica</em>.</li>
+                <li><strong>Farmácia / Almoxarifado Interno:</strong> Entra no mesmo prontuário, visualiza a prescrição recém-criada e clica no botão <strong>"Dispensar"</strong>. <br><em>Isso deduzirá os medicamentos mais próximos do vencimento direto do estoque da sua unidade específica.</em></li>
+            </ol>
+        </div>
+
+        <div class="highlight">
+            <h3>📦 Fluxo: Ingresso e Entrada de Faturas</h3>
+            <p>Ao chegar o caminhão de compras de fornecedores:</p>
+            <ol>
+                <li>Acesse <strong>Suprimentos (CAF)</strong>.</li>
+                <li>Gere a ficha atrelando a Secretaria de Saúde ao Fornecedor + Número da Nota.</li>
+                <li>Adicione os produtos informando obrigatoriamente a Data de Vencimento e o Número de Lote (Essencial para não travar o fluxo hospitalar).</li>
+            </ol>
+        </div>
+
+        <p style="text-align: center; margin-top: 3rem; font-size: 0.9rem; color: var(--text-muted);">
+            <em>Em caso de comportamentos atípicos ou erros com a conexão médica, por favor contate o líder da Implantação e TI Local.</em>
+        </p>
+    </div>
+</body>
+</html>

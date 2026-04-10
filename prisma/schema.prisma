@@ -1,0 +1,370 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Armazem {
+  id                   Int            @id @default(autoincrement())
+  descricao            String
+  tipo                 String
+  unidadeSaudeId       Int?
+  estoqueLocal         EstoqueLocal[]
+  internacoes          Internacao[]
+  movimentacoesDestino Movimentacao[] @relation("movimentacao_armazemDestinoIdToarmazem")
+  movimentacoesOrigem  Movimentacao[] @relation("movimentacao_armazemOrigemIdToarmazem")
+  requisicao           Requisicao[]
+  usuario              Usuario[]
+
+  @@map("armazem")
+}
+
+model CentroCusto {
+  id   Int    @id @default(autoincrement())
+  nome String
+
+  @@map("centrocusto")
+}
+
+model Configuracao {
+  id              Int     @id @default(1)
+  municipioNome   String  @default("ANAJATUBA")
+  municipioEstado String  @default("MA")
+  nomeSistema     String  @default("SYS-FARM-APP")
+  logotipoUrl     String?
+
+  @@map("configuracao")
+}
+
+model DispensacaoItem {
+  id               Int            @id @default(autoincrement())
+  itemPrescricaoId Int
+  movimentacaoId   Int?
+  quantidade       Float
+  farmaceuticoId   Int?
+  observacao       String?
+  dataHora         DateTime       @default(now())
+  itemPrescricao   ItemPrescricao @relation(fields: [itemPrescricaoId], references: [id], map: "DispensacaoItem_itemPrescricaoId_fkey")
+
+  @@index([itemPrescricaoId], map: "DispensacaoItem_itemPrescricaoId_fkey")
+  @@map("dispensacaoitem")
+}
+
+model EvolucaoPaciente {
+  id           Int        @id @default(autoincrement())
+  internacaoId Int
+  tipo         String
+  texto        String     @db.Text
+  usuarioId    Int?
+  dataHora     DateTime   @default(now())
+  internacao   Internacao @relation(fields: [internacaoId], references: [id], map: "EvolucaoPaciente_internacaoId_fkey")
+
+  @@index([internacaoId], map: "EvolucaoPaciente_internacaoId_fkey")
+  @@map("evolucaopaciente")
+}
+
+model GrupoProduto {
+  id               Int               @id @default(autoincrement())
+  nome             String
+  tipoGrupoId      Int?
+  isPsicotropico   Boolean           @default(false)
+  isAntibiotico    Boolean           @default(false)
+  isFarmaciaBasica Boolean           @default(false)
+  isEspecializado  Boolean           @default(false)
+  isEstrategico    Boolean           @default(false)
+  tipoGrupoProduto TipoGrupoProduto? @relation(fields: [tipoGrupoId], references: [id], map: "GrupoProduto_tipoGrupoId_fkey")
+  produto          Produto[]
+
+  @@index([tipoGrupoId], map: "GrupoProduto_tipoGrupoId_fkey")
+  @@map("grupoproduto")
+}
+
+model Internacao {
+  id                  Int                @id @default(autoincrement())
+  pacienteId          Int
+  tipo                String             @default("AMBULATORIO")
+  motivoAtendimento   String?
+  hipoteseDiagnostica String?
+  cid10               String?
+  armazemId           Int?
+  usuarioAdmissaoId   Int?
+  dataEntrada         DateTime           @default(now())
+  dataSaida           DateTime?
+  statusAlta          String?
+  observacoesAlta     String?
+  ativa               Boolean            @default(true)
+  evolucoes           EvolucaoPaciente[]
+  armazem             Armazem?           @relation(fields: [armazemId], references: [id], map: "Internacao_armazemId_fkey")
+  paciente            Paciente           @relation(fields: [pacienteId], references: [id], map: "Internacao_pacienteId_fkey")
+  prescricoes         Prescricao[]
+  sinaisVitais        SinalVital[]
+
+  @@index([armazemId], map: "Internacao_armazemId_fkey")
+  @@index([pacienteId], map: "Internacao_pacienteId_fkey")
+  @@map("internacao")
+}
+
+model ItemMovimentacao {
+  id             Int          @id @default(autoincrement())
+  movimentacaoId Int
+  produtoId      Int
+  loteId         Int?
+  quantidade     Float
+  quantidadeDose Float?
+  frequencia     String?
+  duracaoDias    Int?
+  lote           LoteProduto? @relation(fields: [loteId], references: [id], map: "ItemMovimentacao_loteId_fkey")
+  movimentacao   Movimentacao @relation(fields: [movimentacaoId], references: [id], map: "ItemMovimentacao_movimentacaoId_fkey")
+  produto        Produto      @relation(fields: [produtoId], references: [id], map: "ItemMovimentacao_produtoId_fkey")
+
+  @@index([loteId], map: "ItemMovimentacao_loteId_fkey")
+  @@index([movimentacaoId], map: "ItemMovimentacao_movimentacaoId_fkey")
+  @@index([produtoId], map: "ItemMovimentacao_produtoId_fkey")
+  @@map("itemmovimentacao")
+}
+
+model ItemPrescricao {
+  id              Int               @id @default(autoincrement())
+  prescricaoId    Int
+  produtoId       Int
+  dose            String?
+  via             String?
+  frequencia      String?
+  duracaoDias     Int?
+  quantidadeTotal Float?
+  dispensacoes    DispensacaoItem[]
+  prescricao      Prescricao        @relation(fields: [prescricaoId], references: [id], map: "ItemPrescricao_prescricaoId_fkey")
+  produto         Produto           @relation(fields: [produtoId], references: [id], map: "ItemPrescricao_produtoId_fkey")
+
+  @@index([prescricaoId], map: "ItemPrescricao_prescricaoId_fkey")
+  @@index([produtoId], map: "ItemPrescricao_produtoId_fkey")
+  @@map("itemprescricao")
+}
+
+model ItemRequisicao {
+  id           Int        @id @default(autoincrement())
+  quantidade   Int
+  produtoId    Int
+  requisicaoId Int
+  produto      Produto    @relation(fields: [produtoId], references: [id], map: "ItemRequisicao_produtoId_fkey")
+  requisicao   Requisicao @relation(fields: [requisicaoId], references: [id], map: "ItemRequisicao_requisicaoId_fkey")
+
+  @@index([produtoId], map: "ItemRequisicao_produtoId_fkey")
+  @@index([requisicaoId], map: "ItemRequisicao_requisicaoId_fkey")
+  @@map("itemrequisicao")
+}
+
+model LoteProduto {
+  id               Int                @id @default(autoincrement())
+  numeroLote       String
+  dataValidade     DateTime
+  produtoId        Int
+  estoqueLocal     EstoqueLocal[]
+  itemMovimentacao ItemMovimentacao[]
+  produto          Produto            @relation(fields: [produtoId], references: [id], map: "LoteProduto_produtoId_fkey")
+
+  @@unique([produtoId, numeroLote], map: "LoteProduto_produtoId_numeroLote_key")
+  @@map("loteproduto")
+}
+
+model Movimentacao {
+  id                 Int                @id @default(autoincrement())
+  tipo               String
+  dataHora           DateTime           @default(now())
+  armazemOrigemId    Int?
+  armazemDestinoId   Int?
+  pacienteId         Int?
+  medicoPrescritorId Int?
+  usuarioId          Int?
+  itens              ItemMovimentacao[]
+  armazemDestino     Armazem?           @relation("movimentacao_armazemDestinoIdToarmazem", fields: [armazemDestinoId], references: [id], map: "Movimentacao_armazemDestinoId_fkey")
+  armazemOrigem      Armazem?           @relation("movimentacao_armazemOrigemIdToarmazem", fields: [armazemOrigemId], references: [id], map: "Movimentacao_armazemOrigemId_fkey")
+  paciente           Paciente?          @relation(fields: [pacienteId], references: [id], map: "Movimentacao_pacienteId_fkey")
+  usuario            Usuario?           @relation(fields: [usuarioId], references: [id], map: "Movimentacao_usuarioId_fkey")
+
+  @@index([armazemDestinoId], map: "Movimentacao_armazemDestinoId_fkey")
+  @@index([armazemOrigemId], map: "Movimentacao_armazemOrigemId_fkey")
+  @@index([pacienteId], map: "Movimentacao_pacienteId_fkey")
+  @@index([usuarioId], map: "Movimentacao_usuarioId_fkey")
+  @@map("movimentacao")
+}
+
+model Paciente {
+  id                Int            @id @default(autoincrement())
+  nome              String
+  cpf               String?        @unique(map: "Paciente_cpf_key")
+  cns               String?        @unique(map: "Paciente_cns_key")
+  prontuario        String?
+  dataNascimento    DateTime?
+  sexo              String?
+  nomeMae           String?
+  nomePai           String?
+  telefone          String?
+  email             String?
+  cep               String?
+  logradouro        String?
+  numero            String?
+  complemento       String?
+  bairro            String?
+  municipio         String?
+  uf                String?
+  tipoSanguineo     String?
+  alergias          String?
+  condicoesCronicas String?
+  convenio          String?        @default("SUS")
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  internacoes       Internacao[]
+  movimentacoes     Movimentacao[]
+
+  @@map("paciente")
+}
+
+model Prescricao {
+  id           Int              @id @default(autoincrement())
+  internacaoId Int
+  medicoId     Int?
+  observacoes  String?          @db.Text
+  dataHora     DateTime         @default(now())
+  ativa        Boolean          @default(true)
+  itens        ItemPrescricao[]
+  internacao   Internacao       @relation(fields: [internacaoId], references: [id], map: "Prescricao_internacaoId_fkey")
+
+  @@index([internacaoId], map: "Prescricao_internacaoId_fkey")
+  @@map("prescricao")
+}
+
+model Produto {
+  id               Int                @id @default(autoincrement())
+  descricao        String
+  unidadeMedidaId  Int?
+  grupoProdutoId   Int?
+  tipo             String
+  precoUnitario    Float?
+  quantidadeAtual  Float              @default(0)
+  estoqueLocal     EstoqueLocal[]
+  itemMovimentacao ItemMovimentacao[]
+  itemPrescricao   ItemPrescricao[]
+  itemRequisicao   ItemRequisicao[]
+  loteProduto      LoteProduto[]
+  grupoProduto     GrupoProduto?      @relation(fields: [grupoProdutoId], references: [id], map: "Produto_grupoProdutoId_fkey")
+  unidadeMedida    UnidadeMedida?     @relation(fields: [unidadeMedidaId], references: [id], map: "Produto_unidadeMedidaId_fkey")
+
+  @@index([grupoProdutoId], map: "Produto_grupoProdutoId_fkey")
+  @@index([unidadeMedidaId], map: "Produto_unidadeMedidaId_fkey")
+  @@map("produto")
+}
+
+model Requisicao {
+  id                   Int              @id @default(autoincrement())
+  dataHora             DateTime         @default(now())
+  status               String           @default("PENDENTE")
+  recebedorId          Int?
+  dataRecebimento      DateTime?
+  armazemSolicitanteId Int
+  itens                ItemRequisicao[]
+  armazem              Armazem          @relation(fields: [armazemSolicitanteId], references: [id], map: "Requisicao_armazemSolicitanteId_fkey")
+  usuario              Usuario?         @relation(fields: [recebedorId], references: [id], map: "Requisicao_recebedorId_fkey")
+
+  @@index([armazemSolicitanteId], map: "Requisicao_armazemSolicitanteId_fkey")
+  @@index([recebedorId], map: "Requisicao_recebedorId_fkey")
+  @@map("requisicao")
+}
+
+model SinalVital {
+  id                     Int        @id @default(autoincrement())
+  internacaoId           Int
+  pressaoSistolica       Int?
+  pressaoDiastolica      Int?
+  frequenciaCardiaca     Int?
+  frequenciaRespiratoria Int?
+  temperatura            Float?
+  saturacaoO2            Int?
+  glicemia               Float?
+  peso                   Float?
+  altura                 Float?
+  dor                    Int?
+  usuarioId              Int?
+  dataHora               DateTime   @default(now())
+  internacao             Internacao @relation(fields: [internacaoId], references: [id], map: "SinalVital_internacaoId_fkey")
+
+  @@index([internacaoId], map: "SinalVital_internacaoId_fkey")
+  @@map("sinalvital")
+}
+
+model TipoGrupoProduto {
+  id           Int            @id @default(autoincrement())
+  nome         String
+  grupoProduto GrupoProduto[]
+
+  @@map("tipogrupoproduto")
+}
+
+model UnidadeMedida {
+  id      Int       @id @default(autoincrement())
+  nome    String
+  sigla   String
+  produto Produto[]
+
+  @@map("unidademedida")
+}
+
+model Usuario {
+  id             Int            @id @default(autoincrement())
+  nome           String
+  apelido        String?
+  cpf            String         @unique(map: "Usuario_cpf_key")
+  senha          String
+  rg             String?
+  cns            String?
+  dataNascimento DateTime?
+  email          String?
+  cep            String?
+  logradouro     String?
+  bairro         String?
+  municipio      String?
+  uf             String?
+  conselho       String?
+  ocupacao       String?
+  credenciadoSus Boolean        @default(false)
+  role           String         @default("FARMACEUTICO")
+  armazemId      Int?
+  movimentacao   Movimentacao[]
+  requisicao     Requisicao[]
+  armazem        Armazem?       @relation(fields: [armazemId], references: [id], map: "Usuario_armazemId_fkey")
+
+  @@index([armazemId], map: "Usuario_armazemId_fkey")
+  @@map("usuario")
+}
+
+model EstoqueLocal {
+  id          Int          @id @default(autoincrement())
+  produtoId   Int
+  armazemId   Int
+  loteId      Int?
+  quantidade  Float        @default(0)
+  armazem     Armazem      @relation(fields: [armazemId], references: [id], map: "estoqueLocal_armazemId_fkey")
+  lote        LoteProduto? @relation(fields: [loteId], references: [id], map: "estoqueLocal_loteId_fkey")
+  produto     Produto      @relation(fields: [produtoId], references: [id], map: "estoqueLocal_produtoId_fkey")
+
+  @@unique([armazemId, produtoId, loteId], name: "EstoqueUniqueId")
+  @@index([armazemId], map: "estoqueLocal_armazemId_fkey")
+  @@index([loteId], map: "estoqueLocal_loteId_fkey")
+  @@map("estoquelocal")
+}
+model LogAuditoria {
+  id           Int      @id @default(autoincrement())
+  dataHora     DateTime @default(now())
+  usuarioId    Int?
+  acao         String   // EXCLUSAO, EDICAO, CRIACAO, AJUSTE
+  entidade     String   // Paciente, Estoque, Produto, etc.
+  entidadeId   String?
+  detalhes     String?  @db.Text
+  ip           String?
+  usuario      Usuario? @relation(fields: [usuarioId], references: [id])
+
+  @@map("logauditoria")
+}
